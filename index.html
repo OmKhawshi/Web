@@ -1136,6 +1136,7 @@
     }
 
     .fr .mono {
+      z-index: 1;
       position: absolute;
       left: 12px;
       bottom: 10px;
@@ -1148,6 +1149,72 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, 0.7));
+      pointer-events: none;
+    }
+
+    .fam-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 40px;
+      max-width: 880px;
+    }
+
+    .fp {
+      all: unset;
+      box-sizing: border-box;
+      position: relative;
+      grid-column: span 2;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .fp:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16 / 9;
+    }
+
+    .fp:nth-child(5),
+    .fp:nth-child(6) {
+      grid-column: span 3;
+    }
+
+    .fp:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .fp img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+      display: block;
+      transition: transform 0.5s;
+      pointer-events: none;
+    }
+
+    .fp:hover img {
+      transform: scale(1.04);
+    }
+
+    .fp .mono {
+      z-index: 1;
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      color: var(--fg);
+      text-shadow: 0 1px 8px #000;
+    }
+
+    .fp::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 68%, rgba(0, 0, 0, 0.72));
       pointer-events: none;
     }
 
@@ -1530,6 +1597,15 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .fam-grid .fp {
+        grid-column: span 3;
+      }
+
+      .fam-grid .fp:first-child,
+      .fam-grid .fp:last-child {
+        grid-column: 1 / -1;
+      }
+
       .like {
         min-height: 0;
         gap: 20px;
@@ -1770,21 +1846,11 @@
               src="img/train.jpg" width="1000" height="1333" loading="lazy"
               alt="Omprakash in a maroon sweater leaning on a red and green toy train engine on a station platform"><span
               class="mono">On the road</span></button>
-          <button class="fr" type="button" data-src="img/fort.jpg"
-            data-alt="Omprakash in a navy striped shirt smiling beside a black railing under a large tree"><img
-              src="img/fort.jpg" width="1000" height="1333" loading="lazy"
-              alt="Omprakash in a navy striped shirt smiling beside a black railing under a large tree"><span
-              class="mono">Among the trees</span></button>
-          <button class="fr" type="button" data-src="img/hero.jpg"
-            data-alt="Omprakash smiling on a sandy beach in a brown shirt, jeans and sunglasses"><img src="img/hero.jpg"
-              width="844" height="1500" loading="lazy"
-              alt="Omprakash smiling on a sandy beach in a brown shirt, jeans and sunglasses"
-              style="object-position:50% 20%"><span class="mono">By the sea</span></button>
-          <button class="fr" type="button" data-src="img/selfie.jpg"
-            data-alt="Close-up selfie of Omprakash with sunglasses against a deep blue sky"><img src="img/selfie.jpg"
-              width="1000" height="1333" loading="lazy"
-              alt="Close-up selfie of Omprakash with sunglasses against a deep blue sky"><span class="mono">Under blue
-              sky</span></button>
+          <button class="fr" type="button" data-src="img/mirror-green.jpg" data-alt="Omprakash in a light green shirt and blue jeans taking a mirror selfie"><img src="img/mirror-green.jpg" width="1000" height="1333" loading="lazy" alt="Omprakash in a light green shirt and blue jeans taking a mirror selfie"><span class="mono">Fresh green</span></button>
+          <button class="fr" type="button" data-src="img/sofa.jpg" data-alt="Omprakash in a blue embroidered kurta sitting on a cream sofa, smiling"><img src="img/sofa.jpg" width="1000" height="1333" loading="lazy" alt="Omprakash in a blue embroidered kurta sitting on a cream sofa, smiling" style="object-position:45% 40%"><span class="mono">At home</span></button>
+          <button class="fr" type="button" data-src="img/pooja.jpg" data-alt="Omprakash in a blue kurta sitting on a mat during a pooja, holding a coconut and bananas"><img src="img/pooja.jpg" width="1000" height="1333" loading="lazy" alt="Omprakash in a blue kurta sitting on a mat during a pooja, holding a coconut and bananas"><span class="mono">Pooja</span></button>
+          <button class="fr" type="button" data-src="img/diwali.jpg" data-alt="Omprakash in a blue kurta standing beside marigold garlands for Diwali"><img src="img/diwali.jpg" width="1000" height="1333" loading="lazy" alt="Omprakash in a blue kurta standing beside marigold garlands for Diwali"><span class="mono">Shubh Deepavali</span></button>
+          <button class="fr" type="button" data-src="img/mirror-stripe.jpg" data-alt="Omprakash in a blue striped t-shirt taking a mirror selfie at home"><img src="img/mirror-stripe.jpg" width="1000" height="1333" loading="lazy" alt="Omprakash in a blue striped t-shirt taking a mirror selfie at home"><span class="mono">At home, relaxed</span></button>
         </div>
       </div>
       <p class="strip-hint mono">Drag ya swipe karein · Photo par click karke bada dekhein</p>
@@ -1826,6 +1892,14 @@
         </div>
       </dl>
       <p class="native">Native place: Karanja (Ghadge), Dist. Wardha, Maharashtra.</p>
+      <div class="fam-grid" aria-label="Family photos">
+        <button class="fp" type="button" data-src="img/family.jpg" data-alt="Omprakash with his parents, sister, brother-in-law and nephew seated together on a sofa in festive clothes"><img src="img/family.jpg" width="1400" height="1050" loading="lazy" alt="Omprakash with his parents, sister, brother-in-law and nephew seated together on a sofa in festive clothes" style="object-position:50% 55%"><span class="mono">Poora Parivaar</span></button>
+        <button class="fp" type="button" data-src="img/parents.jpg" data-alt="Omprakash seated between his mother and father on a sofa"><img src="img/parents.jpg" width="1400" height="1050" loading="lazy" alt="Omprakash seated between his mother and father on a sofa"><span class="mono">Aai-Baba ke saath</span></button>
+        <button class="fp" type="button" data-src="img/tai-jiju.jpg" data-alt="His sister and brother-in-law seated on a sofa with their young son in festive clothes"><img src="img/tai-jiju.jpg" width="1400" height="1050" loading="lazy" alt="His sister and brother-in-law seated on a sofa with their young son in festive clothes" style="object-position:50% 40%"><span class="mono">Tai, Jiju aur chhota Bhacha</span></button>
+        <button class="fp" type="button" data-src="img/sister.jpg" data-alt="Omprakash standing with his sister in a green and red saree in the living room"><img src="img/sister.jpg" width="1400" height="1050" loading="lazy" alt="Omprakash standing with his sister in a green and red saree in the living room"><span class="mono">Tai ke saath</span></button>
+        <button class="fp" type="button" data-src="img/mother.jpg" data-alt="Omprakash standing with his mother in the living room"><img src="img/mother.jpg" width="1400" height="1050" loading="lazy" alt="Omprakash standing with his mother in the living room"><span class="mono">Aai ke saath</span></button>
+        <button class="fp" type="button" data-src="img/aai-baba.jpg" data-alt="His mother and father standing side by side at an airport terminal"><img src="img/aai-baba.jpg" width="1000" height="1333" loading="lazy" alt="His mother and father standing side by side at an airport terminal" style="object-position:50% 24%"><span class="mono">Aai aur Baba</span></button>
+      </div>
     </section>
 
     <section id="partner" aria-labelledby="pa-h">
@@ -2003,7 +2077,7 @@
       var lbImg = document.getElementById('lbImg');
       var lastBtn = null;
       function closeLb() {lb.classList.remove('open'); lbImg.src = ''; if (lastBtn) lastBtn.focus();}
-      Array.prototype.forEach.call(document.querySelectorAll('.fr'), function (b) {
+      Array.prototype.forEach.call(document.querySelectorAll('.fr, .fp'), function (b) {
         b.addEventListener('click', function () {
           if (moved) {moved = false; return;}
           lastBtn = b;
